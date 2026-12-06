@@ -89,6 +89,14 @@ function finishScan(state, world, audio) {
   }
   state.data += 10;
   addLog(state, 'Charted ' + world.name + ' (' + world.type.label + '). ' + world.trait + '. ' + gainText, 'discovery');
+  const echo = state.sector.worlds
+    .filter((w) => !w.charted)
+    .sort((a, b) => distance(world, a) - distance(world, b))[0];
+  if (echo) {
+    addLog(state, 'Long-range echo: ' + echo.name + ' (' + echo.type.label + ') lies ' +
+      Math.round(distance(world, echo)) + ' m from here.', 'note');
+    state.waypoint = { x: echo.x, y: echo.y };
+  }
   showBanner(state, world.name + ' charted', world.trait + '  ·  ' + gainText);
   spawnParticles(state, world.x, world.y, 42, 'hsl(' + world.type.hue + ' 90% 72%)', 130);
   if (state.charted === CHART_GOAL) {
